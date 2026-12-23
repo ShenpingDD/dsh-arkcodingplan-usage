@@ -1,0 +1,4 @@
+node_modules/
+*.tgz
+test-out.txt
+.DS_Store
