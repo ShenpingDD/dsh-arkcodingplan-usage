@@ -22,17 +22,17 @@
 
 ## 安装
 
-从 npm 安装：
-
-```
-dsh plugin --profile web add dsh-arkcodingplan-usage
-```
-
-也可以直接从 GitHub 克隆后本地安装：
+从 GitHub 克隆后本地安装：
 
 ```
 git clone https://github.com/ShenpingDD/dsh-arkcodingplan-usage.git
 dsh plugin --profile web add ./dsh-arkcodingplan-usage
+```
+
+npm 包发布后也可以直接安装：
+
+```
+dsh plugin --profile web add dsh-arkcodingplan-usage
 ```
 
 安装后刷新 DeepSeek Harness 页面。插件用于 Web profile。
