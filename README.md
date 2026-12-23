@@ -2,7 +2,7 @@
 
 在 DeepSeek Harness Web 界面的输入框右侧显示火山方舟（Volcengine Ark）Coding Plan 的剩余额度。
 
-界面沿用 `dsh-minimax-usage` 的样式：一个 70×28 的用量条。默认只显示近 5 小时窗口的剩余额度进度条；点击后展开面板，查看近 5 小时（session）、近一周（weekly）、近一个月（monthly）三个窗口的剩余百分比与距重置的倒计时，面板右上角可手动刷新。
+界面是一个 70×28 的用量条。默认只显示近 5 小时窗口的剩余额度进度条；点击后展开面板，查看近 5 小时（session）、近一周（weekly）、近一个月（monthly）三个窗口的剩余百分比与距重置的倒计时，面板右上角可手动刷新。
 
 ![用量面板](docs/screenshots/usage-panel.png)
 
@@ -95,7 +95,7 @@ npm test
 
 ## English
 
-`dsh-arkcodingplan-usage` shows the remaining Volcengine Ark Coding Plan quota beside the DSH Web composer, reusing the look of `dsh-minimax-usage`. The compact bar shows the 5-hour window; click it to see the 5-hour, weekly and monthly windows with remaining percentage and reset countdown. The indicator appears only when the selected model is routed through an Ark Coding Plan provider (`arkcoding` or `arkcli-coding-plan`). Data comes from `arkcli usage plan --product coding-plan --format json`; Ark CLI must be installed and logged in. Requires DeepSeek Harness 0.3.x and Node.js 20 or newer.
+`dsh-arkcodingplan-usage` shows the remaining Volcengine Ark Coding Plan quota beside the DSH Web composer. The compact bar shows the 5-hour window; click it to see the 5-hour, weekly and monthly windows with remaining percentage and reset countdown. The indicator appears only when the selected model is routed through an Ark Coding Plan provider (`arkcoding` or `arkcli-coding-plan`). Data comes from `arkcli usage plan --product coding-plan --format json`; Ark CLI must be installed and logged in. Requires DeepSeek Harness 0.3.x and Node.js 20 or newer.
 
 ## License
 
