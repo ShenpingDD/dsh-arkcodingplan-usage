@@ -25,3 +25,31 @@ test("concurrent snapshot calls share one CLI invocation", async () => {
     assert.equal(a.fetchedAt, b.fetchedAt);
     assert.equal(a.error, null);
 });
+
+test("a synchronously unavailable CLI is retried once it becomes available", async () => {
+    let calls = 0;
+    const service = new ArkUsageService({
+        ttlMs: 60_000,
+        now: () => 1_000,
+        query: () => {
+            calls += 1;
+            if (calls === 1) throw new Error("未找到 Ark CLI（arkcli）");
+            return Promise.resolve({
+                items: [{
+                    product: "coding-plan",
+                    subscribed: true,
+                    periods: [{ label: "session", percent: 10 }],
+                }],
+            });
+        },
+    });
+
+    const failed = await service.snapshot();
+    assert.equal(failed.error, "未找到 Ark CLI（arkcli）");
+    assert.equal(failed.periods.length, 0);
+
+    const recovered = await service.snapshot();
+    assert.equal(recovered.error, null);
+    assert.equal(recovered.periods[0].remainingPercent, 90);
+    assert.equal(calls, 2);
+});

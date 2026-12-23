@@ -91,7 +91,7 @@ arkcli usage plan --product coding-plan --format json
 npm test
 ```
 
-`test/cli.test.mjs` 与 `test/service.test.mjs` 会真实调用 Ark CLI，需要当前账号已登录；测试按文件逐个执行，避免多个 CLI 进程同时刷新登录态。`test/normalize.test.mjs` 为纯函数测试。
+`test/cli.test.mjs` 与 `test/service.test.mjs` 会真实调用 Ark CLI，需要当前账号已登录；测试按文件逐个执行，避免多个 CLI 进程同时刷新登录态。`test/normalize.test.mjs` 与 `test/host.test.mjs` 为纯函数/宿主单元测试。
 
 ## English
 
