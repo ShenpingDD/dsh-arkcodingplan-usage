@@ -115,10 +115,13 @@ dsh plugin --profile desktop add github:ShenpingDD/dsh-arkcodingplan-usage
 ## 🧪 开发与测试
 
 ```bash
-npm test
+npm test            # 全量：21 个测试，含 4 个真实调用 Ark CLI 的用例
+npm run test:unit   # 离线：跳过需要已登录 Ark CLI 的 4 个用例
 ```
 
-共 12 个测试。`test/cli.test.mjs` 与 `test/service.test.mjs` 会真实调用 Ark CLI，需要当前账号已登录；`test/normalize.test.mjs` 与 `test/host.test.mjs` 是纯函数 / 宿主单元测试（宿主测试会检查路由卸载后能重新注册）。测试按文件逐个执行，避免多个 CLI 进程同时刷新登录态。
+`test/cli.test.mjs` 与 `test/service.test.mjs` 中的 4 个 live 用例会真实调用 Ark CLI，需要当前账号已登录；`npm run test:unit` 会跳过它们。其余是纯函数、HTTP 路由、CLI 子进程与宿主生命周期单元测试（`test/normalize.test.mjs`、`test/http.test.mjs`、`test/cli-unit.test.mjs`、`test/host.test.mjs`）。测试以 `--test-concurrency=1` 逐个执行，避免多个 CLI 进程同时刷新登录态。
+
+CI 在 Node 20 / 24 上运行 `npm run test:unit`。更多开发与发布说明见 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)。
 
 ## 📚 文档与版本历史
 
