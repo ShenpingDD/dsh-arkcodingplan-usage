@@ -2,7 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { ArkUsageService } from "../lib/service.js";
 
-test("service caches the snapshot and a forced refresh queries the CLI again", async () => {
+const skipLive = process.env.DSH_ARKCODING_LIVE_TESTS === "0" && "live Ark CLI tests disabled";
+
+test("service caches the snapshot and a forced refresh queries the CLI again", { skip: skipLive }, async () => {
     const service = new ArkUsageService({ ttlMs: 60_000 });
     const first = await service.snapshot();
     assert.equal(first.error, null);
@@ -19,7 +21,7 @@ test("service caches the snapshot and a forced refresh queries the CLI again", a
     assert.deepEqual(forced.periods.map((period) => period.key), ["5h", "week", "month"]);
 });
 
-test("concurrent snapshot calls share one CLI invocation", async () => {
+test("concurrent snapshot calls share one CLI invocation", { skip: skipLive }, async () => {
     const service = new ArkUsageService({ ttlMs: 60_000 });
     const [a, b] = await Promise.all([service.snapshot(), service.snapshot()]);
     assert.equal(a.fetchedAt, b.fetchedAt);

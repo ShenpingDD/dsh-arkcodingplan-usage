@@ -3,7 +3,9 @@ import assert from "node:assert/strict";
 import { buildArkUsageInvocation, queryArkUsage, resolveArkCli } from "../lib/cli.js";
 import { normalizeUsage } from "../lib/normalize.js";
 
-test("resolves the installed Ark CLI", () => {
+const skipLive = process.env.DSH_ARKCODING_LIVE_TESTS === "0" && "live Ark CLI tests disabled";
+
+test("resolves the installed Ark CLI", { skip: skipLive }, () => {
     const resolved = resolveArkCli();
     assert.ok(resolved, "Ark CLI should be resolvable from the node installation directory or PATH");
     const invocation = buildArkUsageInvocation();
@@ -11,7 +13,7 @@ test("resolves the installed Ark CLI", () => {
     assert.ok(invocation.args.includes("coding-plan"));
 });
 
-test("arkcli usage plan returns live Coding Plan windows", async () => {
+test("arkcli usage plan returns live Coding Plan windows", { skip: skipLive }, async () => {
     const payload = await queryArkUsage();
     assert.equal(Array.isArray(payload.items), true);
     const snapshot = normalizeUsage(payload);
