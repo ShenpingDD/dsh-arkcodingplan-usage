@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.1.2] - 2026-12-24
+
+### Added
+
+- Show network failures and non-2xx responses in the indicator instead of silently keeping the last state. A transport error can be retried with the refresh button.
+- Offline unit test mode: `npm run test:unit` skips the four live Ark CLI tests, and GitHub Actions runs it on Node 20 and 24.
+- Unit tests for the HTTP route contract (auth and method rules) and for Ark CLI lookup/invocation behavior (including Windows `.cmd` handling and malformed output).
+
+### Changed
+
+- `GET /arkcodingplan-usage/api/status` only accepts GET, and `POST /arkcodingplan-usage/api/refresh` only accepts POST. Unsupported methods return 405.
+
+### Tests
+
+- 21 tests: 17 offline unit tests and 4 live Ark CLI tests (`npm test`).
+
 ## [0.1.1] - 2026-12-23
 
 ### Fixed
