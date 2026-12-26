@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.1.3] - 2026-12-26
+
+### Changed
+
+- Publish to npm: install with `dsh plugin --profile web add dsh-arkcodingplan-usage`. The quick start now lists the npm install command first and the README carries an npm version badge.
+
 ## [0.1.2] - 2026-12-24
 
 ### Added

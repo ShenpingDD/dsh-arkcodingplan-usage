@@ -2,6 +2,7 @@
 
 <p>
   <a href="https://github.com/ShenpingDD/dsh-arkcodingplan-usage/releases/latest"><img alt="release" src="https://img.shields.io/github/v/release/ShenpingDD/dsh-arkcodingplan-usage?label=release&color=d9480f"></a>
+  <a href="https://www.npmjs.com/package/dsh-arkcodingplan-usage"><img alt="npm" src="https://img.shields.io/npm/v/dsh-arkcodingplan-usage?color=d9480f"></a>
   <a href="LICENSE"><img alt="license" src="https://img.shields.io/github/license/ShenpingDD/dsh-arkcodingplan-usage?label=license&color=d9480f"></a>
   <a href="package.json"><img alt="DSH" src="https://img.shields.io/badge/DSH-0.3.0--rc.4-1f6feb"></a>
 </p>
@@ -41,7 +42,10 @@ arkcli helper     # 可选：写入 arkcli-coding-plan provider，并把默认�
 安装插件（`<profile>` 换成你实际在跑的那个，CLI 通常是 `web`；DSH 桌面端由 App 自己管理 profile，也可以在 App 的插件页里安装）：
 
 ```bash
-# 直接装 GitHub 上的源码
+# 从 npm 安装（推荐）
+dsh plugin --profile web add dsh-arkcodingplan-usage
+
+# 或直接装 GitHub 上的源码
 dsh plugin --profile web add github:ShenpingDD/dsh-arkcodingplan-usage
 
 # 或者克隆到本地再装
@@ -49,7 +53,7 @@ git clone https://github.com/ShenpingDD/dsh-arkcodingplan-usage.git
 dsh plugin --profile web add ./dsh-arkcodingplan-usage
 
 # 桌面端
-dsh plugin --profile desktop add github:ShenpingDD/dsh-arkcodingplan-usage
+dsh plugin --profile desktop add dsh-arkcodingplan-usage
 ```
 
 刷新 DeepSeek Harness 页面。在走 `arkcoding` / `arkcli-coding-plan` 模型的会话里，输入框右侧就会出现用量条。
