@@ -5,7 +5,7 @@
 ## 本地准备
 
 - Node.js 20 或更新版本（`engines.node >=20`）。
-- DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0`，能把仓库作为 profile 的 web bundle 加载。
+- DeepSeek Harness `>=0.3.0-rc.4 <0.5.0-0`（含 0.4.0-rc.1），能把仓库作为 profile 的 web bundle 加载。
 - 运行 live 测试时需要装好并登录带 Coding Plan 的 Ark CLI：`npm install -g @volcengine/ark-cli@latest`，再 `arkcli auth login`。
 - 没有 Ark CLI 也能跑离线单元测试（见下文）。
 

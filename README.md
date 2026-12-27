@@ -4,7 +4,7 @@
   <a href="https://github.com/ShenpingDD/dsh-arkcodingplan-usage/releases/latest"><img alt="release" src="https://img.shields.io/github/v/release/ShenpingDD/dsh-arkcodingplan-usage?label=release&color=d9480f"></a>
   <a href="https://www.npmjs.com/package/dsh-arkcodingplan-usage"><img alt="npm" src="https://img.shields.io/npm/v/dsh-arkcodingplan-usage?color=d9480f"></a>
   <a href="LICENSE"><img alt="license" src="https://img.shields.io/github/license/ShenpingDD/dsh-arkcodingplan-usage?label=license&color=d9480f"></a>
-  <a href="package.json"><img alt="DSH" src="https://img.shields.io/badge/DSH-0.3.0--rc.4-1f6feb"></a>
+  <a href="package.json"><img alt="DSH" src="https://img.shields.io/badge/DSH-0.4.0--rc.1-1f6feb"></a>
 </p>
 
 > 在 DeepSeek Harness Web 输入框的右侧，用一条 70×28 的用量条显示火山方舟 Coding Plan 的剩余额度：默认看近 5 小时，点开可看近 5 小时、每周、每月与重置倒计时。
@@ -24,7 +24,7 @@
 
 除此之外不碰任何东西：不开新窗口、不起独立服务、不写磁盘数据（额度快照只存在宿主进程内存里）。卸载这个包，用量条与接口一起消失。
 
-> 前提是你已经有一个可用的 DSH 环境（本次发布在 **0.3.0-rc.4** 桌面端 profile 验证），并装好、登录了带 Coding Plan 订阅的 Ark CLI。还没装 DSH 或 Ark CLI 的话先装它们——单独装这个包不会有任何效果。
+> 前提是你已经有一个可用的 DSH 环境（本次发布在 **0.4.0-rc.1** 桌面端 profile 验证，同时兼容 0.3.0-rc.4 及以上），并装好、登录了带 Coding Plan 订阅的 Ark CLI。还没装 DSH 或 Ark CLI 的话先装它们——单独装这个包不会有任何效果。
 
 ## 🚀 快速开始
 
@@ -84,9 +84,10 @@ dsh plugin --profile desktop add dsh-arkcodingplan-usage
 
 | DSH | 插件 | 结论 |
 |---|---|---|
+| 0.4.0-rc.1 | 0.1.4 | 已验证兼容（对照 0.4.0-rc.1 桌面端源码：宿主 `webServer.register` / `ctx.effect` 路由释放与客户端 `modelDirectories.directoryFor().store` / `conversation.input.right` 槽位均未变；`npm test` 21/21、`npm run test:unit` 17/17 通过） |
 | 0.3.0-rc.4 | 0.1.1 | 已验证（macOS 桌面端 profile：两条宿主路由 200、用量条正常显示、面板三个周期、12/12 测试通过；2026-12-23 本机复验） |
 
-其他要求：Node.js `>=20`（`package.json` 声明 `engines.dsh = >=0.3.0-rc.4 <0.4.0-0`），profile 装你实际跑的那个。
+其他要求：Node.js `>=20`（`package.json` 声明 `engines.dsh = >=0.3.0-rc.4 <0.5.0-0`，覆盖 DSH 0.4.0-rc.1），profile 装你实际跑的那个。
 
 ## 💾 数据与隐私
 
@@ -135,7 +136,7 @@ CI 在 Node 20 / 24 上运行 `npm run test:unit`。更多开发与发布说明�
 
 `dsh-arkcodingplan-usage` is a DeepSeek Harness plugin that puts a compact 70×28 Volcengine Ark Coding Plan quota bar beside the Web composer. The bar shows the 5-hour window; click it to see the 5-hour, weekly and monthly windows with remaining percentage, reset countdown, plan edition and profile.
 
-It only renders when the current session's provider is `arkcoding` or `arkcli-coding-plan`. Data comes from the local `arkcli usage plan --product coding-plan --format json`; Ark CLI must be installed and signed in to an account with an active Coding Plan. The host caches snapshots for 30 seconds, the UI refreshes every 15 seconds. Requires DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` and Node.js 20 or newer; verified on DSH 0.3.0-rc.4 (macOS desktop profile).
+It only renders when the current session's provider is `arkcoding` or `arkcli-coding-plan`. Data comes from the local `arkcli usage plan --product coding-plan --format json`; Ark CLI must be installed and signed in to an account with an active Coding Plan. The host caches snapshots for 30 seconds, the UI refreshes every 15 seconds. Requires DeepSeek Harness `>=0.3.0-rc.4 <0.5.0-0` and Node.js 20 or newer; verified for DSH 0.4.0-rc.1 against the desktop app source (previously verified on DSH 0.3.0-rc.4 desktop profile).
 
 ## ⚖️ License
 

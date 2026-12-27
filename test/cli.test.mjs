@@ -22,7 +22,7 @@ test("arkcli usage plan returns live Coding Plan windows", { skip: skipLive }, a
     for (const period of snapshot.periods) {
         assert.equal(typeof period.remainingPercent, "number");
         assert.ok(period.remainingPercent >= 0 && period.remainingPercent <= 100);
-        assert.equal(typeof period.resetAt, "string");
-        assert.ok(Number.isFinite(Date.parse(period.resetAt)));
+        // Ark CLI omits reset_at for a window without an active reset; normalizeUsage returns null then.
+        assert.ok(period.resetAt === null || (typeof period.resetAt === "string" && Number.isFinite(Date.parse(period.resetAt))));
     }
 });

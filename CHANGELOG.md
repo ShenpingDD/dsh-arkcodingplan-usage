@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.1.4] - 2026-12-27
+
+### Changed
+
+- Declare DeepSeek Harness 0.4.0-rc.1 compatibility: widen `engines.dsh` from `>=0.3.0-rc.4 <0.4.0-0` to `>=0.3.0-rc.4 <0.5.0-0`.
+- Verified against the 0.4.0-rc.1 desktop app source with no source changes needed: the host `webServer` service is still provided by `@deepseek-ai/dsh-host-webserver`, and `register({ kind: 'exact', path, auth: 'required', handler })` still returns the route disposer (collected through `ctx.effect`). On the client, `modelDirectories.directoryFor(sessionId).store` still exposes `subscribe`/`getSnapshot` with `status`/`current.provider` state, the `conversation.input.right` list slot is still declared with `order`/`id`/`label`/`inject`, and `window.__ModuleLoader__.load({ id, factory })` still accepts a bundle without `meta`.
+
+### Tests
+
+- `npm run test:unit`: 17 offline unit tests pass (4 live Ark CLI tests skipped).
+- `npm test`: 21 tests pass, including the 4 live Ark CLI tests. The live Coding Plan test now accepts a `null` reset time, because Ark CLI omits `reset_at` for a window that has no active reset (already normalized to `resetAt: null`).
+
 ## [0.1.3] - 2026-12-26
 
 ### Changed
